@@ -91,7 +91,14 @@ class TrustScoreEngine:
         trust_score = round(trust_score, 2)
         reasons: list[str] = []
         hard_failed = False
+        geo_failed = False
         gates = cfg.gates
+        if bool(getattr(biometric, "mobile_revoked", False)):
+            reasons.append("MOBILE_NUMBER_REVOKED_MNRL")
+            hard_failed = True
+        if str(getattr(biometric, "geo_status", "NOT_CHECKED")) == "OUT_OF_AREA":
+            reasons.append("GEO_LOCATION_MISMATCH")
+            geo_failed = True
         if biometric.status != "OK":
             reasons.append(str(biometric.status))
             hard_failed = True
@@ -108,6 +115,11 @@ class TrustScoreEngine:
                 hard_failed = True
         if hard_failed:
             decision = "REJECT"
+        elif trust_score < cfg.trust_thresholds.review_min:
+            decision = "REJECT"
+            reasons.append("LOW_TRUST_SCORE")
+        elif geo_failed:
+            decision = "MANUAL_REVIEW"
         elif trust_score >= cfg.trust_thresholds.approve_min:
             decision = "APPROVE"
         elif trust_score >= cfg.trust_thresholds.review_min:

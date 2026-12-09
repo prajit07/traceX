@@ -72,7 +72,26 @@ class DeepfakeDetector:
             rgb = cv2.cvtColor(crop, cv2.COLOR_BGRA2RGB)
         else:
             rgb = cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)
-        resized = cv2.resize(rgb, (size, size), interpolation=cv2.INTER_AREA)
+        height, width = rgb.shape[:2]
+        scale = float(cfg.resize_shortest_edge) / float(min(height, width))
+        new_w = max(1, int(round(width * scale)))
+        new_h = max(1, int(round(height * scale)))
+        interp = cv2.INTER_AREA if scale < 1.0 else cv2.INTER_LINEAR
+        resized = cv2.resize(rgb, (new_w, new_h), interpolation=interp)
+        if new_w < size or new_h < size:
+            pad_h = max(0, size - resized.shape[0])
+            pad_w = max(0, size - resized.shape[1])
+            resized = cv2.copyMakeBorder(
+                resized,
+                pad_h // 2,
+                pad_h - pad_h // 2,
+                pad_w // 2,
+                pad_w - pad_w // 2,
+                cv2.BORDER_REPLICATE,
+            )
+        y0 = (resized.shape[0] - size) // 2
+        x0 = (resized.shape[1] - size) // 2
+        resized = resized[y0 : y0 + size, x0 : x0 + size]
         arr = resized.astype(np.float32) / 255.0
         mean = np.array(cfg.mean, dtype=np.float32).reshape(1, 1, 3)
         std = np.array(cfg.std, dtype=np.float32).reshape(1, 1, 3)
@@ -83,7 +102,12 @@ class DeepfakeDetector:
         if logits.size == 0:
             return 1.0
         if logits.size == 1:
-            risk = 1.0 / (1.0 + float(np.exp(-logits[0])))
+            logit = float(logits[0])
+            if logit >= 0.0:
+                risk = 1.0 / (1.0 + float(np.exp(-logit)))
+            else:
+                exp_logit = float(np.exp(logit))
+                risk = exp_logit / (1.0 + exp_logit)
             return float(np.clip(risk, 0.0, 1.0))
         shifted = logits - float(np.max(logits))
         exp = np.exp(shifted)

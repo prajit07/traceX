@@ -47,12 +47,13 @@ class TrustThresholds:
 
 @dataclass(frozen=True)
 class DeepfakeConfig:
-    model_path: str = "models/deepfake_mnv3_small_int8.onnx"
-    input_size: int = 224
-    fake_class_idx: int = 1
+    model_path: str = "models/model_int8.onnx"
+    input_size: int = 384
+    resize_shortest_edge: int = 440
+    fake_class_idx: int = 0
     bbox_expand_scale: float = 1.3
-    mean: tuple[float, float, float] = (0.485, 0.456, 0.406)
-    std: tuple[float, float, float] = (0.229, 0.224, 0.225)
+    mean: tuple[float, float, float] = (0.48145466, 0.4578275, 0.40821073)
+    std: tuple[float, float, float] = (0.26862954, 0.26130258, 0.27577711)
 
 
 @dataclass(frozen=True)
@@ -61,6 +62,11 @@ class OCRConfig:
     name_points: float = 0.15
     dob_points: float = 0.15
     confidence_weight: float = 0.20
+
+
+@dataclass(frozen=True)
+class GeoConfig:
+    max_distance_km: float = 50.0
 
 
 @dataclass(frozen=True)
@@ -73,5 +79,6 @@ class EngineConfig:
     trust_thresholds: TrustThresholds = field(default_factory=TrustThresholds)
     deepfake: DeepfakeConfig = field(default_factory=DeepfakeConfig)
     ocr: OCRConfig = field(default_factory=OCRConfig)
+    geo: GeoConfig = field(default_factory=GeoConfig)
     pdf_render_scale: float = 2.0
     providers: tuple[str, ...] = ("CPUExecutionProvider",)
