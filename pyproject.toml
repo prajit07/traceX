@@ -14,10 +14,14 @@ dependencies = [
     "pypdfium2",
     "opencv-python-headless",
     "numpy",
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
+    "reportlab",
 ]
 
 [project.scripts]
 kyc-trust-engine = "kyc_trust_engine.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["kyc_trust_engine*"]
+include = ["kyc_trust_engine*", "app*"]

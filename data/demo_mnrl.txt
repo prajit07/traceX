@@ -1,0 +1,4 @@
+# Demo MNRL entries for local evaluation only. Replace with the official DoT list in production.
+9876543210
+9123456781
+9000000001

@@ -241,6 +241,23 @@ verifier = KYCVerifier(config=config)
 
 ---
 
+## traceX UI + backend
+
+The single-file traceX dashboard (`web/tracex.html`) is served by a small FastAPI backend (`app/`) together with the KYC API — detection views keep their client-side analysis, and the **Onboarding** tab hosts the KYC form (selfie + document upload, mobile, expected location):
+
+```powershell
+pip install .
+python -m app --port 8000
+# UI: http://127.0.0.1:8000/  (also /tracex)
+# KYC API: POST /api/kyc/verify   ·   GET /api/kyc/status   ·   GET /api/health
+# Investigation report: the Export report button POSTs the current analysis snapshot to
+# POST /api/report and downloads the branded PDF (ReportLab engine in app/reports.py,
+# ported from the tracer workbench). If the PDF service is unavailable it falls back to the
+# previous plain-text export.
+```
+
+Demo configuration ships in the repo: `data/demo_mnrl.txt` (demo revoked numbers — override with `KYC_MNRL_LIST`) and the default expected geo location New Delhi 28.6139, 77.2090, radius 50 km (`KYC_EXPECTED_LAT` / `KYC_EXPECTED_LON` / `KYC_GEO_RADIUS_KM`). The deepfake model defaults to `models/model_int8.onnx` (override with `KYC_DEEPFAKE_MODEL`).
+
 ## Module map
 
 | File | Contents |

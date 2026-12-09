@@ -1,0 +1,636 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>traceX | Fraud Intelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#17253a;--muted:#5e6e82;--line:#e2e8ef;--teal:#087e79;--nav:#101f31;--bg:#f3f6fa;--red:#b7394f;--orange:#9a5b10}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'DM Sans',system-ui,sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #0d8e86;outline-offset:3px}button{color:inherit}h1,h2,h3,p{margin:0}h1,h2,h3,strong{font-family:Manrope,system-ui,sans-serif}.shell{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--nav);color:#dae6f1;display:flex;flex-direction:column;padding:25px 15px 16px;position:sticky;top:0;height:100vh}.brand{display:flex;gap:11px;align-items:center;margin:0 8px 42px}.brandmark{background:#4ce0c2;color:#102d32;border-radius:10px;width:37px;height:37px;display:grid;place-items:center}.brand strong{display:block;color:white;font-size:18px;letter-spacing:-.5px}.brand small{color:#9cb1c5;font-size:11px}.section-label{color:#93a8bf;font-size:10px;font-weight:800;letter-spacing:1.2px;padding:0 10px;margin:0 0 10px}.nav{display:grid;gap:4px}.nav button{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border:1px solid transparent;color:#aebed1;padding:11px;border-radius:8px;font-weight:600;font-size:13px}.nav button:hover{background:#1b2e44}.nav button.active{background:#193b45;color:#75eed6;border-color:#25515a}.nav svg,.btn svg,.top svg{width:17px;height:17px}.top{height:63px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 27px}.crumb{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}.crumb strong{color:var(--ink)}.content{max-width:1680px;margin:auto;padding:24px 27px 34px}.hero{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:21px}.hero h1{font-size:33px;font-weight:800;letter-spacing:-1.2px}.subtitle{color:var(--muted);margin-top:5px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn,select,input{display:inline-flex;align-items:center;gap:7px;background:white;border:1px solid var(--line);border-radius:7px;padding:8px 11px;font-size:12px;font-weight:700;min-height:35px}.btn:hover{border-color:#87b9b4}.primary{background:#087c76;border-color:#087c76;color:white}.primary:hover{background:#096761}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.card,.panel{background:white;border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 4px #15203305;min-width:0}.card{padding:14px 15px}.cardhead{display:flex;align-items:center;gap:8px;color:#4f6075;font-size:12px;font-weight:700}.tileicon{width:29px;height:29px;border-radius:7px;display:grid;place-items:center}.tileicon svg{width:16px;height:16px}.blue{background:#ebf2ff;color:#3d65b0}.rose{background:#fdeef1;color:#ad4559}.amber{background:#fff4e3;color:#9a5b10}.mint{background:#e7f7f3;color:#087e79}.card strong{display:block;font-size:26px;letter-spacing:-.9px;margin-top:6px}.card small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.grid{display:grid;grid-template-columns:minmax(0,2.22fr) minmax(255px,1fr);gap:15px;margin-bottom:16px}.panelhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:15px}.panelhead h2{font-size:16px;font-weight:800;letter-spacing:-.25px}.panelhead p{font-size:11px;color:var(--muted);margin-top:4px}.link{background:transparent;border:0;color:var(--teal);font-size:12px;font-weight:800;padding:4px;white-space:nowrap}.graph{position:relative;margin:0 13px;background-color:#f6f9fc;background-image:radial-gradient(#d3dfe9 1px,transparent 1px);background-size:15px 15px;border:1px solid #e5ecf3;border-radius:8px;overflow:hidden}.graph svg{display:block;width:100%;height:286px}.graph .zoom{position:absolute;right:9px;bottom:9px;display:flex;flex-direction:column}.zoom button{width:28px;height:26px;background:#fff;border:1px solid var(--line);font-weight:700}.graph text{font-family:'DM Sans',sans-serif}.graph [role=button]{cursor:pointer}.legend{display:flex;gap:14px;flex-wrap:wrap;padding:11px 15px;font-size:10px;color:var(--muted)}.legend i{width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:5px}.alert-list{padding:0 13px}.alert{display:block;text-align:left;width:100%;background:white;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}.alert:hover{border-color:#88bcb6;background:#fcfefd}.alert-top,.alert-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.alert-top strong{font-size:12px}.alert p{font-size:11px;color:var(--muted);margin:5px 0 7px}.alert-bottom{font-size:10px;color:var(--muted)}.badge{display:inline-block;border-radius:16px;padding:3px 7px;font-size:10px;font-weight:800;white-space:nowrap}.critical{background:#fce9ee;color:#a7334b}.high{background:#fff0df;color:#965110}.moderate{background:#eef1ff;color:#4e5196}.low{background:#e7f6f2;color:#166f61}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:12px}th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line)}th{background:#f7f9fc;color:#536478;font-size:11px}tbody tr:hover{background:#f7fbfc}.mono{font-variant-numeric:tabular-nums;color:#35677b}.rowlink{border:0;background:transparent;color:var(--teal);padding:0;font-weight:800}.tablefooter{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.detail{padding:0 15px 17px;color:var(--muted);line-height:1.6}.detail strong{color:var(--ink)}.detail ol,.detail ul{padding-left:22px}.stack{display:grid;gap:15px}.report-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 15px 15px}.report-grid .card strong{font-size:20px}dialog{border:1px solid var(--line);border-radius:13px;padding:18px;width:min(480px,calc(100% - 24px));color:var(--ink);box-shadow:0 20px 75px #101f3155}dialog::backdrop{background:#101f3180}dialog .panelhead{padding:0 0 14px}dialog .detail{padding:0}.mobile-brand{display:none}@media(max-width:1100px){.shell{grid-template-columns:185px minmax(0,1fr)}.content,.top{padding-left:17px;padding-right:17px}.grid{grid-template-columns:minmax(0,1.75fr) minmax(245px,1fr)}}@media(max-width:850px){.shell{grid-template-columns:minmax(0,1fr)}.sidebar{height:auto;position:static;padding:8px 12px}.brand,.section-label,.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px}.top{height:45px}.grid{grid-template-columns:minmax(0,1fr) minmax(225px,.75fr)}}@media(max-width:650px){.hero{align-items:start;flex-direction:column}.hero h1{font-size:27px}.stats,.report-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.graph svg{height:248px}.content{padding:16px 12px}.panelhead{flex-wrap:wrap}}
+.graph [data-pan]{cursor:grab;touch-action:none;user-select:none}.graph [data-pan].dragging,.graph [data-pan].dragging *{cursor:grabbing}.zoom button+button{border-top:0}
+.upload-form{display:grid;gap:12px;max-width:640px}.upload-form input{display:block;width:100%;padding:10px}.upload-form label{display:block;margin-bottom:5px;font-weight:700;color:var(--ink)}.upload-form input::file-selector-button{padding:5px 9px;margin-right:9px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}.upload-error{color:var(--red)}.dataset-name{overflow-wrap:anywhere}.detail code{overflow-wrap:anywhere}
+.graph-note{padding-bottom:8px}.evidence-label{display:inline-block;margin-left:5px;color:#6e4562}.panelhead select{max-width:min(100%,320px)}.panelhead .actions{min-width:0}
+</style></head><body>
+<div class="shell"><aside class="sidebar"><div class="brand"><div class="brandmark" id="brandicon"></div><div><strong>traceX</strong><small>Financial fraud intelligence</small></div></div><p class="section-label">INVESTIGATION</p><nav class="nav" aria-label="Investigation views" id="nav"></nav></aside>
+<div><header class="top"><div class="crumb" id="crumb"></div></header><main id="main" class="content"></main></div></div>
+<dialog id="modal"><div class="panelhead"><div><h2 id="modalTitle"></h2><p id="modalSub"></p></div><button class="btn" id="closeModal" aria-label="Close">×</button></div><div class="detail" id="modalBody"></div></dialog>
+<script>
+const glyphs={logo:'<path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>',overview:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',transactions:'<path d="M4 7h15l-4-4m5 14H5l4 4M19 7l-4 4M5 17l4-4"/>',anomalies:'<path d="M2 12h5l3-8 4 16 3-8h5"/>',trail:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7-5m-7 7 7 5"/>',reports:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',download:'<path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/>',accounts:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m0 3a5 5 0 0 1 4 5v1"/>',dataset:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',onboarding:'<path d="M12 3l8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6zM8 12l3 3 5-6"/>',funds:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/>'};
+const icon=name=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[name]+'</svg>';
+const nav={overview:'Overview',transactions:'Transactions',anomalies:'Anomaly detection',trail:'Money trail',reports:'Investigation report',dataset:'Dataset',onboarding:'On boarding'};
+document.querySelector('#brandicon').innerHTML=icon('logo');
+document.querySelector('#brandicon svg').style.width='23px';
+const day=86400000, minute=60000, end=Date.UTC(2026,11,9,12);
+const cash=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:0,maximumFractionDigits:2}).format;
+const date=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format;
+const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'—';
+let seed=241;
+function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+const accounts=Array.from({length:100},(_,i)=>'AC-'+String(2101+i));
+const channels=['UPI','IMPS','NEFT','Wallet'];
+const cases=[
+ {id:'NET-031',title:'Layered fund transfers',kind:'Rapid movement',pairs:[[0,1,185000],[0,2,152000],[1,3,180000],[2,3,147500],[3,4,219000],[3,5,102000],[5,1,94000],[4,6,208000]]},
+ {id:'NET-024',title:'Potential money mule',kind:'Fan-in / fan-out',pairs:[[10,13,42000],[11,13,53000],[12,13,68000],[13,14,79000],[13,15,81000],[14,16,74000]]},
+ {id:'NET-019',title:'Circular transfers',kind:'Circular activity',pairs:[[20,21,61000],[21,22,58000],[22,20,56000],[20,23,54000]]},
+ {id:'NET-012',title:'Unusual payment burst',kind:'Frequency spike',pairs:[[30,31,26000],[30,32,28000],[30,33,32000],[30,34,34000],[30,35,30000],[30,36,34000]]}
+];
+const data=Array.from({length:1248},(_,i)=>{
+ const from=37+Math.floor(rand()*63),to=37+(from-37+1+Math.floor(rand()*62))%63;
+ return {id:'TX-'+(84000+i),from:accounts[from],to:accounts[to],amount:i%79===0?125000:350+Math.floor(rand()*24000),time:end-Math.floor(rand()*30*day),channel:channels[i%4],truth:false};
+});
+cases.forEach((c,k)=>c.pairs.forEach(([a,b,amount],j)=>data.push({id:'TX-'+(85248+data.length-1248),from:accounts[a],to:accounts[b],amount,time:end-(3+k*42-j*2+16)*minute,channel:channels[(j+k)%4],truth:true,caseId:c.id})));
+data.sort((a,b)=>a.time-b.time);
+const chronologyBatchSize=5;
+let chronologyLimit=chronologyBatchSize;
+let range=30,tab='overview',page=0,query='',risk='all',selected=cases[0].id,zoom=1,model;
+let panX=0,panY=0,drag=null,trailAccount='',reportPage=0,trailQuery='';
+const trailWindow=60*minute;
+const reportBatchSize=12;
+
+function graphTransform(){
+ return 'translate('+panX+' '+panY+') translate(360 150) scale('+zoom+') translate(-360 -150)';
+}
+
+function resetGraph(){
+ zoom=1;
+ panX=0;
+ panY=0;
+}
+function isEvidence(t){
+ return t.score>=45||t.datasetSuspicious===true||Boolean(t.complaints?.length);
+}
+
+function summarizeTrail(id,edges,title,kind){
+ return {id,title,kind,edges,nodes:[...new Set(edges.flatMap(t=>[t.from,t.to]))],
+  score:edges.reduce((max,t)=>Math.max(max,t.score),0),total:edges.reduce((n,t)=>n+t.amount,0)};
+}
+
+function uploadedTrails(findings){
+ // Link an outgoing transfer to the most recent strictly earlier incoming transfer within the review window.
+ const parent=findings.map((_,i)=>i);
+ function root(i){
+  while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}
+  return i;
+ }
+ const incoming=new Map();
+ let start=0;
+ while(start<findings.length){
+  const time=findings[start].time;
+  let end=start;
+  while(end<findings.length&&findings[end].time===time){
+   const prior=incoming.get(findings[end].from);
+   if(prior!==undefined&&time-findings[prior].time<=trailWindow)parent[root(end)]=root(prior);
+   end++;
+  }
+  for(let i=start;i<end;i++)incoming.set(findings[i].to,i);
+  start=end;
+ }
+ const groups=new Map();
+ findings.forEach((t,i)=>{
+  const key=root(i);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(t);
+ });
+ return [...groups.values()].filter(rows=>rows.some(isEvidence)).map((rows,i)=>
+  summarizeTrail('TRAIL-'+String(i+1).padStart(3,'0'),rows,rows.length>1?'Time-linked transfers':'Individual transfer',rows.length>1?'Potential onward movement':'Single transfer'));
+}
+
+function analyze(rows){
+ const start=performance.now(),out=new Map(),incoming=new Map(),accountRisk=new Map();
+ const put=(map,key,x)=>{if(!map.has(key))map.set(key,[]);map.get(key).push(x)};
+ for(const t of rows){put(out,t.from,t);put(incoming,t.to,t)}
+ const baselines=new Map([...out].map(([key,items])=>{const vals=items.map(t=>t.amount).sort((a,b)=>a-b);return [key,vals[Math.floor((vals.length-1)/2)]]}));
+ const latest=new Map(), bySender=new Map(), findings=[];
+ for(const t of rows){
+  const recent=(bySender.get(t.from)||[]).filter(x=>t.time-x.time<=30*minute);
+  recent.push(t);bySender.set(t.from,recent);
+  const prior=latest.get(t.from);
+  const cycle=out.get(t.to)?.some(a=>a.time<t.time&&t.time-a.time<=trailWindow&&(a.to===t.from||out.get(a.to)?.some(b=>b.to===t.from&&a.time<b.time&&b.time<t.time)));
+  const rapid=prior&&prior.time<t.time&&t.time-prior.time<=20*minute&&t.amount>=prior.amount*.3;
+  const mule=[t.from,t.to].some(a=>new Set((incoming.get(a)||[]).filter(x=>Math.abs(x.time-t.time)<=20*minute).map(x=>x.from)).size>=2&&(out.get(a)||[]).some(x=>Math.abs(x.time-t.time)<=20*minute));
+  const signals=[];
+  if(t.amount>=50000||t.amount>=Math.max(30000,baselines.get(t.from)*2.8))signals.push(['Unusual amount',t.amount>=100000?65:46]);
+  const burst=(out.get(t.from)||[]).filter(x=>Math.abs(x.time-t.time)<=15*minute).length>=3;
+   if(burst)signals.push(['High transfer frequency',50]);
+  if(rapid)signals.push(['Rapid onward transfer',36]);
+  if(mule)signals.push(['Potential money mule',44]);
+  if(cycle)signals.push(['Circular transfer',35]);
+  let score=Math.min(99,signals.reduce((n,s)=>n+s[1],0));
+   if(signals.length===1&&signals[0][0]==='Unusual amount'){
+    const linked=(out.get(t.to)||[]).some(a=>a.time>=t.time&&a.time-t.time<=trailWindow)||(incoming.get(t.from)||[]).some(a=>a.time<=t.time&&t.time-a.time<=trailWindow)||recent.length>=2;
+    if(!linked)score=Math.min(score,40);
+   }
+  const item={...t,score,signals:signals.map(s=>s[0])};findings.push(item);latest.set(t.to,t);
+  for(const id of [t.from,t.to])accountRisk.set(id,Math.max(accountRisk.get(id)||0,score));
+ }
+ const flagged=findings.filter(t=>t.score>=45);
+ if(uploadedName){
+  const clusters=uploadedTrails(findings).sort((a,b)=>(b.edges.length>1)-(a.edges.length>1)||b.edges.some(t=>t.complaints?.length)-a.edges.some(t=>t.complaints?.length)||b.score-a.score||a.id.localeCompare(b.id));
+  return {findings,flagged,accountRisk,clusters,elapsed:Math.max(.01,performance.now()-start)};
+ }
+ const related=new Map();
+ flagged.forEach(t=>{put(related,t.from,t.to);put(related,t.to,t.from)});
+ const visited=new Set(),clusters=[];
+ for(const key of related.keys()){
+  if(visited.has(key))continue;
+  const group=new Set([key]),queue=[key];visited.add(key);
+  for(const id of queue) for(const next of related.get(id)||[])if(!visited.has(next)){visited.add(next);group.add(next);queue.push(next)}
+  if(group.size<3)continue;
+  const edges=flagged.filter(t=>group.has(t.from)&&group.has(t.to));
+  const story=cases.find(c=>edges.some(t=>t.caseId===c.id));
+  const id=story?.id||(uploadedName?'NET-'+String(clusters.length+1).padStart(3,'0'):'NET-'+key.slice(3));
+  clusters.push({id,title:story?.title||'Connected suspicious accounts',kind:story?.kind||'Linked transfers',nodes:[...group],edges,score:Math.max(...edges.map(t=>t.score)),total:edges.reduce((n,t)=>n+t.amount,0)});
+ }
+ const elapsed=Math.max(.01,performance.now()-start);
+ return {findings,flagged,accountRisk,clusters:clusters.sort((a,b)=>b.score-a.score||b.total-a.total||a.id.localeCompare(b.id)),elapsed};
+}
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const level=n=>n>=85?'Critical':n>=65?'High':n>=45?'Moderate':'Low';
+const badge=n=>'<span class="badge '+level(n).toLowerCase()+'">'+level(n)+'</span>';
+function card(label,value,caption,symbol,color){return '<article class="card"><div class="cardhead"><span class="tileicon '+color+'">'+icon(symbol)+'</span>'+label+'</div><strong>'+value+'</strong><small>'+caption+'</small></article>'}
+function btn(label,attrs='',primary=false){return '<button class="btn '+(primary?'primary':'')+'" '+attrs+'>'+label+'</button>'}
+function panel(title,subtitle,body,action=''){return '<section class="panel"><div class="panelhead"><div><h2>'+title+'</h2><p>'+subtitle+'</p></div>'+action+'</div>'+body+'</section>'}
+function graph(c){
+ if(!c)return '<p class="detail">No linked suspicious transfers in this period.</p>';
+ const full=c;
+ const preview=full.nodes.length>10||Boolean(trailAccount&&tab==='trail');
+ if(preview){
+  const focal=trailAccount&&tab==='trail'?trailAccount:full.nodes.reduce((best,a)=>!best||model.accountRisk.get(a)>model.accountRisk.get(best)?a:best,'');
+  const peers=new Map();
+  for(const t of full.edges){
+   if(t.from!==focal&&t.to!==focal)continue;
+   const peer=t.from===focal?t.to:t.from;
+   if(peer!==focal)peers.set(peer,(peers.get(peer)||0)+1);
+  }
+  const visible=new Set([focal,...[...peers].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,9).map(([a])=>a)]);
+  c={...full,nodes:[...visible],edges:full.edges.filter(t=>visible.has(t.from)&&visible.has(t.to))};
+ }
+ const layouts=[[82,153],[236,70],[236,233],[385,153],[530,66],[530,232],[654,152]];
+ const nodes=c.nodes.map((a,i)=>({a,xy:layouts.length>=c.nodes.length?layouts[i]:[355+245*Math.cos(i*2*Math.PI/c.nodes.length),150+110*Math.sin(i*2*Math.PI/c.nodes.length)]}));
+ const nodeColor=a=>{
+  const sent=c.edges.filter(t=>t.from===a).length, received=c.edges.filter(t=>t.to===a).length;
+  if(!received)return '#2476aa';
+  if(!sent)return '#178378';
+  if(sent+received>=4 && model.accountRisk.get(a)>=85)return '#b73854';
+  return '#ad4f76';
+ };
+ const positions=new Map(nodes.map(n=>[n.a,n.xy]));
+ const routes=new Map();
+ for(const t of c.edges){
+  const key=JSON.stringify([t.from,t.to]);
+  const route=routes.get(key)||{from:t.from,to:t.to,amount:0,count:0,score:0};
+  route.amount+=t.amount;route.count++;route.score=Math.max(route.score,t.score);
+  routes.set(key,route);
+ }
+ const dense=routes.size>12;
+ const group=[...routes.values()].map(t=>{
+  const [ax,ay]=positions.get(t.from),[bx,by]=positions.get(t.to);
+  const dx=bx-ax,dy=by-ay,length=Math.hypot(dx,dy);
+  const opposite=routes.has(JSON.stringify([t.to,t.from]));
+  const curve=opposite?20:0;
+  const mx=length?(ax+bx)/2-dy/length*curve:ax;
+  const my=length?(ay+by)/2+dx/length*curve:ay-40;
+  const path=length?'M '+(ax+dx*24/length)+' '+(ay+dy*24/length)+' Q '+mx+' '+my+' '+(bx-dx*28/length)+' '+(by-dy*28/length)
+   :'M '+(ax-12)+' '+(ay-16)+' C '+(ax-55)+' '+(ay-68)+' '+(ax+55)+' '+(ay-68)+' '+(ax+12)+' '+(ay-16);
+  const label=cash(t.amount)+(t.count>1?' · '+t.count+' transfers':'');
+  return '<path d="'+path+'" fill="none" stroke="'+(t.score>=85?'#bd6177':'#8baabd')+'" stroke-width="1.7" marker-end="url(#arrow)"><title>'+escapeHtml(t.from)+' → '+escapeHtml(t.to)+' · '+label+'</title></path>'+
+   (dense?'':'<text x="'+mx+'" y="'+(my-6)+'" text-anchor="middle" font-size="10" fill="#435c72" stroke="#f6f9fc" stroke-width="4" paint-order="stroke">'+label+'</text>');
+ }).join('');
+ return (preview?'<p class="detail graph-note">Graph shows '+c.nodes.length+' of '+full.nodes.length+' accounts and '+c.edges.length+' of '+full.edges.length+' transfers. The chronology includes the full trail.</p>':'')+'<div class="graph"><svg '+(tab==='trail'?'data-pan':'')+' aria-label="Directed money trail for '+c.id+'" viewBox="0 0 720 300"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#7796ac"/></marker></defs><g data-graph-content transform="'+graphTransform()+'">'+group+nodes.map(({a,xy})=>{
+ const color=nodeColor(a);
+ return '<g role="button" tabindex="0" aria-label="Inspect '+escapeHtml(a)+'" data-account="'+escapeHtml(a)+'" transform="translate('+xy.join(' ')+')"><circle r="26" fill="'+color+'" opacity=".10"/><circle r="20" fill="white" stroke="'+color+'" stroke-width="1.7"/><path d="M-7 6V-2L0-7l7 5v8M-9 7h18M-3 0v4m6-4v4" fill="none" stroke="'+color+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#293d52">'+escapeHtml(a)+'</text></g>';
+ }).join('')+'</g></svg><div class="zoom"><button data-zoom="+" aria-label="Zoom in">+</button><button data-zoom="-" aria-label="Zoom out">−</button>'+(tab==='trail'?'<button data-reset-graph aria-label="Reset graph view" title="Reset graph view">↺</button>':'')+'</div></div><div class="legend"><span><i style="background:#2476aa"></i>Origin account</span><span><i style="background:#ad4f76"></i>Intermediary</span><span><i style="background:#b73854"></i>High-risk hub</span><span><i style="background:#178378"></i>Downstream account</span><span>→ Direction of funds</span></div>';
+}
+function networkOptions(c){
+ const terms=trailQuery.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ const matches=model.clusters.filter(n=>{
+  if(!terms.length)return true;
+  const lookup=[n.id,...n.nodes,...n.edges.map(t=>t.id),n.title,n.kind].join(' ').toLowerCase();
+  return terms.every(term=>lookup.includes(term));
+ });
+ if(!matches.length)return '<option value="" disabled selected>No matching trails</option>';
+ return matches.map(n=>{
+  const first=n.edges[0],count=n.edges.length;
+  return '<option value="'+n.id+'" '+(n.id===c?.id?'selected':'')+'>'+n.id+' · '+count+' transfer'+(count===1?'':'s')+' · '+(first?escapeHtml(first.from)+' → '+escapeHtml(first.to)+' · '+date(first.time):escapeHtml(n.title||''))+'</option>';
+ }).join('');
+}
+function networkPicker(c){
+ return '<input id="trail-search" type="search" aria-label="Search trails" placeholder="Search by account, transfer or trail ID" value="'+escapeHtml(trailQuery)+'">'+
+  '<select id="cluster" aria-label="Network">'+networkOptions(c)+'</select>';
+}
+
+function alerts(){
+ return '<div class="alert-list">'+((tab==='overview'?model.clusters.slice(0,4):model.clusters.slice(0,8)).map(c=>'<button class="alert" data-case="'+c.id+'"><span class="alert-top"><strong>'+c.title+'</strong>'+badge(c.score)+'</span><p>'+c.kind+' · '+c.nodes.length+' accounts</p><span class="alert-bottom"><span>'+c.id+'</span><span>'+cash(c.total)+'</span></span></button>').join('')||'<p class="detail">No active network alerts.</p>')+'</div>';
+}
+function table(rows,compact=false){
+ const size=compact?5:12;
+ const visible=rows.slice(page*size,(page+1)*size);
+ return '<div class="tablewrap"><table><thead><tr><th>Transaction ID</th><th>Timestamp (IST)</th><th>From → To</th><th>Channel</th><th>Amount</th><th>Risk score</th><th>Risk level</th></tr></thead><tbody>'+visible.map(t=>'<tr><td><button class="rowlink" data-tx="'+escapeHtml(t.id)+'">'+escapeHtml(t.id)+'</button></td><td>'+date(t.time)+'</td><td class="mono">'+escapeHtml(t.from)+' → '+escapeHtml(t.to)+'</td><td>'+escapeHtml(t.channel)+'</td><td><strong>'+cash(t.amount)+'</strong></td><td>'+t.score+'/100</td><td>'+badge(t.score)+'</td></tr>').join('')+(visible.length?'':'<tr><td colspan="7">No transactions match the current filters.</td></tr>')+'</tbody></table></div>'+(compact?'':'<div class="tablefooter"><span>'+(rows.length?page*size+1:0)+'–'+Math.min((page+1)*size,rows.length)+' of '+rows.length+'</span><div class="actions"><button class="btn" data-page="-1" '+(page===0?'disabled':'')+'>Previous</button><button class="btn" data-page="1" '+((page+1)*size>=rows.length?'disabled':'')+'>Next</button></div></div>');
+}
+function metrics(){
+ const {findings,flagged,elapsed,clusters}=model;
+ const evaluation=uploadedName?findings.filter(t=>typeof t.datasetSuspicious==='boolean'):findings;
+ const isPositive=t=>uploadedName?t.datasetSuspicious:t.truth;
+ const truth=evaluation.filter(isPositive);
+ const predicted=evaluation.filter(t=>t.score>=45);
+ const tp=predicted.filter(isPositive).length,fp=predicted.length-tp;
+ const classification=evaluation.length?[
+  ['Precision',pct(tp,predicted.length)],['Recall',pct(tp,truth.length)],['F1-score',pct(2*tp,truth.length+predicted.length)],
+  ['False-positive rate',pct(fp,evaluation.length-truth.length)]
+ ]:[];
+ const known=new Set(truth.flatMap(t=>[t.from,t.to])),detected=new Set(flagged.flatMap(t=>[t.from,t.to]));
+ const correctAccounts=[...model.accountRisk.keys()].filter(a=>known.has(a)===detected.has(a)).length;
+ const pairs=list=>new Set(list.map(t=>t.from+'>'+t.to));
+ const actual=pairs(truth), reconstructed=pairs(clusters.flatMap(c=>c.edges));
+ const recovered=[...actual].filter(x=>reconstructed.has(x)).length;
+ const eligible=cases.filter(c=>truth.some(t=>t.caseId===c.id));
+ const complete=eligible.filter(c=>truth.filter(t=>t.caseId===c.id).every(t=>reconstructed.has(t.from+'>'+t.to))).length;
+ return [...classification,...(uploadedName?[]:[['Account accuracy',pct(correctAccounts,model.accountRisk.size)],['Complete trail recovery',pct(complete,eligible.length)],['Graph relationship accuracy',pct(recovered,new Set([...actual,...reconstructed]).size)]]),['Throughput',Math.round(1000*findings.length/elapsed).toLocaleString('en-IN')+' tx/s'],['Average detection time',(elapsed/Math.max(1,findings.length)).toFixed(3)+' ms']];
+}
+const subtitles={overview:'Monitor suspicious activity and follow the movement of funds across accounts.',transactions:'Search and review scored digital payments.',anomalies:'Review unusual payment behavior, suspected mule activity and linked accounts.',trail:'Follow time-ordered transfers and inspect the accounts involved.',reports:'Review network findings and detection performance.',dataset:'Load transaction data for analysis across the dashboard.',onboarding:'Fraud prevention'};
+const headings={...nav,overview:'Investigator dashboard'};
+const recent=()=>[...model.findings].reverse();
+const rangeLabels={0:'All dates',1:'Last 24 hours',7:'Last 7 days',30:'Last 30 days'};
+const rangeText=()=>rangeLabels[range];
+const uploadHeaders=['transaction_id','timestamp','from_account','to_account','amount','channel'];
+const paiseHeaders=['id','timestamp','sender','receiver','amount_paise'];
+const unspecifiedChannel='Unspecified';
+const templateRows=[
+ {transaction_id:'TX-1001',timestamp:'2026-12-09T15:00:00+05:30',from_account:'AC-100',to_account:'AC-200',amount:125000,channel:'UPI'},
+ {transaction_id:'TX-1002',timestamp:'2026-12-09T15:04:00+05:30',from_account:'AC-200',to_account:'AC-300',amount:118000,channel:'IMPS'}
+];
+const templateCsv=[uploadHeaders.join(','),...templateRows.map(row=>uploadHeaders.map(key=>row[key]).join(','))].join('\n')+'\n';
+const templateJson=JSON.stringify(templateRows,null,2)+'\n';
+let activeData=data,uploadedName='',uploadedEnd=end,unlinkedComplaints=[];
+function run(){
+ model=analyze(range?activeData.filter(t=>t.time>=uploadedEnd-range*day):activeData);
+ if(!model.clusters.some(c=>c.id===selected))selected=model.clusters[0]?.id;
+}
+function parseCsv(text){
+ text=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+ const field=/(?:"((?:[^"]|"")*)"|([^",\n]*))([,\n]|$)/y;
+ const records=[];
+ let record=[],offset=0;
+ while(offset<text.length){
+  field.lastIndex=offset;
+  const match=field.exec(text);
+  if(!match)throw new Error('Invalid CSV quoting near record '+(records.length+1)+'.');
+  record.push((match[1]?.replace(/""/g,'"')??match[2]).trim());
+  offset=field.lastIndex;
+  if(match[3]===','&&offset<text.length)continue;
+  if(match[3]===',')record.push('');
+  if(record.some(Boolean))records.push(record);
+  record=[];
+  if(records.length>10001)throw new Error('Upload a CSV with up to 10,000 transactions.');
+ }
+ const header=records.shift()?.map(name=>name.toLowerCase())||[];
+ const paiseFormat=paiseHeaders.every(name=>header.includes(name));
+ const fields=paiseFormat?[...paiseHeaders,'channel']:uploadHeaders;
+ const indexes=fields.map(name=>header.indexOf(name));
+ if(!fields.slice(0,paiseFormat?5:6).every(name=>header.includes(name))||new Set(header).size!==header.length){
+  throw new Error('Use either of the supported CSV header formats below. Each header must be unique.');
+ }
+ return normalizeTransactions(records.map((row,index)=>{
+  if(row.length!==header.length)throw new Error('Transaction record '+(index+1)+' must have the same number of fields as the CSV header.');
+  return {fields:indexes.map(i=>row[i]),paiseFormat};
+ }));
+}
+function parseJson(text){
+ let payload;
+ try{
+  payload=JSON.parse(text.replace(/^\uFEFF/,''));
+ }catch{
+  throw new Error('Invalid JSON. Check the file syntax or use the JSON template.');
+ }
+ const records=Array.isArray(payload)?payload:payload?.transactions;
+ if(!Array.isArray(records))throw new Error('Use an array of transactions or an object with a transactions array.');
+ if(records.length>10000)throw new Error('Upload a dataset with up to 10,000 transactions.');
+ const rows=normalizeTransactions(records.map((row,index)=>{
+  if(!row||typeof row!=='object'||Array.isArray(row))throw new Error('Transaction record '+(index+1)+' must be a JSON object.');
+  const paiseFormat=Object.hasOwn(row,'amount_paise');
+  const keys=paiseFormat?[...paiseHeaders,'channel']:uploadHeaders;
+  return {fields:keys.map(key=>row[key]),paiseFormat};
+ }));
+ const accounts=new Map();
+ for(const account of Array.isArray(payload.accounts)?payload.accounts:[]){
+  if(typeof account?.id==='string'&&typeof account.name==='string')accounts.set(account.id.trim(),account.name);
+ }
+ const byId=new Map(rows.map(t=>[t.id,t]));
+ records.forEach(row=>{
+  const t=byId.get((row.id??row.transaction_id).trim());
+  if(typeof row.is_suspicious==='boolean')t.datasetSuspicious=row.is_suspicious;
+  if(typeof row.just_below_threshold==='boolean')t.datasetThreshold=row.just_below_threshold;
+  if(typeof row.layering_stage==='string')t.datasetStage=row.layering_stage;
+  if(typeof row.type==='string')t.type=row.type;
+ });
+ const accountComplaints=[];
+ for(const complaint of Array.isArray(payload.complaints)?payload.complaints:[]){
+  if(typeof complaint?.id!=='string'||typeof complaint.category!=='string')continue;
+  const entry={id:complaint.id,category:complaint.category,account:typeof complaint.account==='string'?complaint.account:''};
+  const transfer=typeof complaint.transfer==='string'?byId.get(complaint.transfer.trim()):undefined;
+  if(transfer)(transfer.complaints??=[]).push(entry);
+  else accountComplaints.push(entry);
+ }
+ for(const row of rows){
+  row.fromName=accounts.get(row.from);
+  row.toName=accounts.get(row.to);
+ }
+ return {rows,accountComplaints};
+}
+function normalizeTransactions(records){
+ if(!records.length)throw new Error('Add at least one transaction to the dataset.');
+ const ids=new Set();
+ return records.map(({fields,paiseFormat},index)=>{
+  const [id,timestamp,from,to,rawAmount,suppliedChannel]=fields.map(value=>typeof value==='string'?value.trim():value);
+  const channel=paiseFormat&&!suppliedChannel?unspecifiedChannel:suppliedChannel;
+  const time=typeof timestamp==='string'?Date.parse(timestamp):NaN;
+  const amountValue=['number','string'].includes(typeof rawAmount)?Number(rawAmount):NaN;
+  const validAmount=Number.isFinite(amountValue)&&amountValue>0&&(paiseFormat
+   ?Number.isSafeInteger(amountValue)&&/^\d+$/.test(rawAmount)
+   :/^\d+(?:\.\d{1,2})?$/.test(rawAmount));
+  if(![id,timestamp,from,to,channel].every(value=>typeof value==='string'&&value)||!validAmount||!/^(?:\d{4}-\d{2}-\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(timestamp)||!Number.isFinite(time)){
+   throw new Error('Transaction record '+(index+1)+' has missing or invalid fields. Use a positive INR amount or a whole number of paise, depending on the format.');
+  }
+  const amount=paiseFormat?amountValue/100:amountValue;
+  if(ids.has(id))throw new Error('Transaction record '+(index+1)+' repeats transaction ID '+id+'.');
+  ids.add(id);
+  return {id,time,from,to,amount,channel};
+ }).sort((a,b)=>a.time-b.time);
+}
+function setDataset(rows,name,accountComplaints=[]){
+ activeData=rows;
+ unlinkedComplaints=accountComplaints;
+ uploadedName=name;
+ uploadedEnd=name?rows.at(-1).time:end;
+ range=name?0:30;
+ selected=undefined;
+ trailAccount='';
+ trailQuery='';
+ resetGraph();
+ run();
+ switchTab('dataset');
+ document.querySelector('#dataset-status').textContent=name?'Dataset loaded.':'Simulated dataset restored.';
+}
+function datasetView(){
+ const source=uploadedName||'Simulated digital payments';
+ return '<div class="stack">'+panel('Active dataset',activeData.length.toLocaleString('en-IN')+' transactions · '+date(activeData[0].time)+' to '+date(activeData.at(-1).time)+' IST',
+  '<div class="detail dataset-name"><strong>'+escapeHtml(source)+'</strong></div>',
+  '<div class="actions">'+btn('View transactions','data-tab="transactions"',true)+(uploadedName?btn('Restore simulated data','data-demo'):'')+'</div>')
+  +panel('Upload transactions','CSV or JSON · up to 10,000 transactions and 5 MB','<div class="detail"><form id="dataset-form" class="upload-form"><div><label for="dataset-file">Transaction file</label><input id="dataset-file" type="file" accept=".csv,.json,text/csv,application/json" required></div><div class="actions"><button class="btn primary" type="submit">Load dataset</button><a class="btn" download="tracex-transactions.csv" href="data:text/csv;charset=utf-8,'+encodeURIComponent(templateCsv)+'">Download CSV template</a><a class="btn" download="tracex-transactions.json" href="data:application/json;charset=utf-8,'+encodeURIComponent(templateJson)+'">Download JSON template</a></div></form><p id="dataset-status" role="status" aria-live="polite"></p></div>')
+  +panel('Required fields','Use one row per transaction in CSV or an array of transaction objects in JSON.','<div class="detail"><p><code>'+uploadHeaders.join(', ')+'</code></p><p>Paise format <code>id, sender, receiver, amount_paise, timestamp</code>. The payment channel is optional in this format.</p><p>Use a unique transaction ID, an ISO 8601 timestamp with a timezone (or YYYY-MM-DD), and a positive amount in INR without currency symbols or grouping commas.</p><p>Uploads are processed in this browser tab. Reloading restores the simulated dataset.</p></div>')+'</div>';
+}
+function filtered(){
+ return recent().filter(t=>(tab!=='anomalies'||t.score>=45)&&(risk==='all'||level(t.score)===risk)&&[t.id,t.from,t.to,t.channel,t.fromName,t.toName,...t.signals].join(' ').toLowerCase().includes(query));
+}
+function selectedCluster(){return model.clusters.find(c=>c.id===selected)}
+function trailList(c,limit=c.edges.length){
+ return '<ol>'+c.edges.slice(0,limit).map(t=>'<li><button class="rowlink" data-tx="'+escapeHtml(t.id)+'">'+escapeHtml(t.id)+'</button> · <strong>'+escapeHtml(t.from)+' → '+escapeHtml(t.to)+'</strong> · '+cash(t.amount)+' · '+date(t.time)+' IST'+(evidenceNote(t)?' <small class="evidence-label">'+escapeHtml(evidenceNote(t))+'</small>':'')+'</li>').join('')+'</ol>';
+}
+function evidenceNote(t){
+ const labels=[];
+ if(t.datasetSuspicious===true)labels.push('Dataset flagged');
+ if(t.datasetStage&&t.datasetStage!=='Normal')labels.push(t.datasetStage);
+ if(t.complaints?.length)labels.push(t.complaints.length+' linked complaint'+(t.complaints.length===1?'':'s'));
+ return labels.join(' · ');
+}
+function chronology(c){
+ const shown=Math.min(chronologyLimit,c.edges.length);
+ const remaining=c.edges.length-shown;
+ return trailList(c,shown)+'<div class="actions"><span>Showing '+shown+' of '+c.edges.length+' transfers</span>'+(
+  remaining?btn('Show more transactions','data-show-more aria-controls="chronology"'):''
+ )+'</div>';
+}
+function reportFindings(c){
+ if(!c)return '<p class="detail">No trails with flagged transfers or linked complaints in this date range.</p>';
+ const start=reportPage*reportBatchSize;
+ const rows=c.edges.slice(start,start+reportBatchSize);
+ const summary='<div class="detail"><strong>'+c.nodes.length+' accounts · '+c.edges.length+' transfers · '+cash(c.total)+' gross volume</strong><p>'+
+  c.edges.filter(t=>t.score>=45).length+' rule-flagged · '+c.edges.filter(t=>t.datasetSuspicious===true).length+' dataset-flagged · '+c.edges.reduce((n,t)=>n+(t.complaints?.length||0),0)+' linked complaints</p>'+
+  trailList({...c,edges:rows})+'</div>';
+ return summary+'<div class="tablefooter"><span>Transfers '+(start+1)+'–'+(start+rows.length)+' of '+c.edges.length+'</span><div class="actions">'+
+  btn('Previous','data-report-page="-1" '+(start?'':'disabled'))+btn('Next','data-report-page="1" '+(start+rows.length<c.edges.length?'':'disabled'))+'</div></div>';
+}
+function reportOverview(){
+ const labeled=model.findings.filter(t=>typeof t.datasetSuspicious==='boolean');
+ const linked=model.findings.reduce((n,t)=>n+(t.complaints?.length||0),0);
+ return '<div class="stats">'+card('Transactions reviewed',model.findings.length.toLocaleString('en-IN'),rangeText(),'transactions','blue')+
+  card('Rule-flagged',model.flagged.length.toLocaleString('en-IN'),'Risk score ≥ 45','anomalies','rose')+
+  card('Dataset-flagged',labeled.length?labeled.filter(t=>t.datasetSuspicious).length.toLocaleString('en-IN'):'—',labeled.length?labeled.length.toLocaleString('en-IN')+' labeled transactions':'No imported labels','accounts','amber')+
+  card('Linked complaints',linked.toLocaleString('en-IN'),unlinkedComplaints.length+' without a matching transfer in the file','reports','mint')+'</div>';
+}
+function render(){
+ document.querySelector('#nav').innerHTML=Object.entries(nav).map(([key,label])=>'<button data-tab="'+key+'" class="'+(tab===key?'active':'')+'" '+(tab===key?'aria-current="page"':'')+'>'+icon(key)+label+'</button>').join('');
+ document.querySelector('#crumb').innerHTML=icon('overview')+'<span>Investigation workspace</span><span>/</span><strong>'+nav[tab]+'</strong>';
+ const hero='<div class="hero"><div><h1>'+headings[tab]+'</h1><p class="subtitle">'+subtitles[tab]+'</p></div>'+(['onboarding','dataset'].includes(tab)?'':'<div class="actions"><select id="range" aria-label="Date range">'+(uploadedName?[0,1,7,30]:[1,7,30]).map(n=>'<option value="'+n+'" '+(n===range?'selected':'')+'>'+rangeLabels[n]+'</option>').join('')+'</select>'+btn(icon('download')+' Export report','data-export',true)+'</div>')+'</div>';
+ const c=selectedCluster();
+ let body;
+ if(tab==='overview'){
+  const high=[...model.accountRisk.values()].filter(n=>n>=65).length;
+  body='<div class="stats">'+card('Transactions analyzed',model.findings.length.toLocaleString('en-IN'),rangeText()+' · '+new Set(model.findings.map(t=>t.channel).filter(channel=>channel!==unspecifiedChannel)).size+' known payment channels','transactions','blue')+card('Flagged transactions',model.flagged.length,pct(model.flagged.length,model.findings.length)+' of analyzed payments','anomalies','rose')+card('High-risk accounts',high,'Account risk score ≥ 65','accounts','amber')+card('Flagged transfer volume',cash(model.flagged.reduce((n,t)=>n+t.amount,0)),'Gross value across flagged payments','funds','mint')+'</div><div class="grid">'+panel('Money trail overview',c?c.id+' · '+c.title:'Suspicious fund movements',graph(c),'<button class="link" data-tab="trail">Explore network →</button>')+panel('Priority alerts','Suspicious networks in the selected period',alerts(),'<button class="link" data-tab="anomalies">View all →</button>')+'</div>'+panel('Recent transactions','Latest digital payments with calculated risk scores',table(recent(),true),'<button class="link" data-tab="transactions">All transactions →</button>');
+ }else if(tab==='transactions'||tab==='anomalies'){
+  const filters='<div class="actions"><input id="search" aria-label="Search transactions" placeholder="Search ID, account or signal"><select id="risk" aria-label="Risk level">'+['all','Critical','High','Moderate',...(tab==='transactions'?['Low']:[])].map(x=>'<option value="'+x+'" '+(x===risk?'selected':'')+'>'+(x==='all'?'All risk levels':x)+'</option>').join('')+'</select></div>';
+  body='<div class="stack">'+(tab==='anomalies'?panel('Suspicious account clusters','Connected components across flagged transfers',alerts()):'')+panel(tab==='anomalies'?'Flagged transactions':'Transaction ledger',tab==='anomalies'?'Risk threshold ≥ 45. Select a transaction to view its signals.':'Select a transaction to review its evidence.','<div id="rows">'+table(filtered())+'</div>',filters)+'</div>';
+ }else if(tab==='trail'){
+  const accountPicker=c&&c.nodes.length>10?'<select id="trail-account" aria-label="Focus account"><option value="">Automatic focus</option>'+c.nodes.map(a=>'<option value="'+escapeHtml(a)+'" '+(a===trailAccount?'selected':'')+'>'+escapeHtml(a)+'</option>').join('')+'</select>':'';
+  const description=uploadedName?'Possible onward movement within 60 minutes. Drag to pan.':'Drag to pan. Select an account to inspect its activity.';
+  body='<div class="grid">'+panel('Transaction network',c?description:'No network selected',graph(c),'<div class="actions">'+(c?networkPicker(c):'')+accountPicker+'</div>')+panel('Linked networks','Showing '+Math.min(8,model.clusters.length)+' of '+model.clusters.length+' trails. Use the network selector to browse all.',alerts())+'</div>'+(c?panel('Transfer chronology',c.nodes.length+' accounts · '+c.edges.length+' transfers · '+cash(c.total)+' gross volume','<div class="detail" id="chronology">'+chronology(c)+'</div>'):'');
+ }else if(tab==='dataset'){
+  body=datasetView();
+ }else if(tab==='onboarding'){
+  body=panel('Prevention setup','KYC trust engine: selfie + ID document verification with MNRL and geo-tag checks.', '<div class="detail" id="prevention-app"><form id="kyc-form" class="upload-form"><div><label for="kyc-selfie">Live selfie</label><input id="kyc-selfie" name="selfie" type="file" accept="image/*" required></div><div><label for="kyc-doc">ID document (image or PDF)</label><input id="kyc-doc" name="document" type="file" accept="image/*,.pdf,application/pdf" required></div><div><label for="kyc-mobile">Mobile number</label><input id="kyc-mobile" name="mobile_number" type="tel" placeholder="+91 98765 43210"></div><div><label for="kyc-lat">Expected latitude</label><input id="kyc-lat" name="expected_lat" type="number" step="any" value="28.6139"></div><div><label for="kyc-lon">Expected longitude</label><input id="kyc-lon" name="expected_lon" type="number" step="any" value="77.2090"></div><div><label for="kyc-radius">Geo radius (km)</label><input id="kyc-radius" name="geo_radius_km" type="number" step="any" value="50"></div><div class="actions"><button class="btn primary" type="submit">Verify KYC</button></div><p id="kyc-status" role="status" aria-live="polite"></p></form><div id="kyc-result"></div></div>');
+ }else{
+  const labeled=model.findings.filter(t=>typeof t.datasetSuspicious==='boolean').length;
+  const note=uploadedName?(labeled?'Classification scores compare rule flags with '+labeled.toLocaleString('en-IN')+' supplied transaction labels. Timing covers browser-side analysis.':'Classification metrics require supplied transaction labels. Timing covers browser-side analysis.'):'Measured against the synthetic dataset labels.';
+  body=reportOverview()+'<div class="stack">'+panel('Detection performance',note,'<div class="report-grid">'+metrics().map(([label,value])=>'<div class="card"><div class="cardhead">'+label+'</div><strong>'+value+'</strong></div>').join('')+'</div>')+
+   panel('Network findings',model.clusters.length+' trails in the selected period. Gross volume adds transfers across hops.',reportFindings(c),c?networkPicker(c):'')+'</div>';
+
+ }
+ document.querySelector('#main').innerHTML=hero+body;
+ const search=document.querySelector('#search');
+ if(search)search.value=query;
+}
+function openDetails(title,sub,body){
+ document.querySelector('#modalTitle').textContent=title;
+ document.querySelector('#modalSub').textContent=sub;
+ document.querySelector('#modalBody').innerHTML=body;
+ if(!document.querySelector('#modal').open)document.querySelector('#modal').showModal();
+}
+function reportTransfer(t){
+ return {id:t.id,from:t.from,to:t.to,amount:t.amount,timestamp:date(t.time)+' IST',channel:t.channel,score:t.score,signals:t.signals||[],dataset_suspicious:typeof t.datasetSuspicious==='boolean'?t.datasetSuspicious:null,dataset_stage:t.datasetStage||'',complaints:(t.complaints||[]).map(c=>({id:c.id,category:c.category,account:c.account||''}))};
+}
+function reportSnapshot(){
+ const ev=uploadedName?model.findings.filter(t=>typeof t.datasetSuspicious==='boolean'):model.findings;
+ const isPos=x=>uploadedName?x.datasetSuspicious:Boolean(x.truth);
+ const pred=ev.filter(x=>x.score>=45),tp=pred.filter(isPos).length;
+ return {
+  dataset:uploadedName||'Synthetic digital payments',uploaded:Boolean(uploadedName),range_label:rangeText(),selected_trail:selected||'',
+  summary:{transactions_reviewed:model.findings.length,rule_flagged:model.flagged.length,dataset_flagged:model.findings.some(t=>typeof t.datasetSuspicious==='boolean')?model.findings.filter(t=>t.datasetSuspicious===true).length:null,linked_complaints:model.findings.reduce((n,t)=>n+(t.complaints?.length||0),0),evaluation:{true_positives:tp,false_positives:pred.length-tp,false_negatives:ev.filter(isPos).length-tp,evaluated:ev.length,flag_threshold:45}},
+  metrics:metrics().map(([k,v])=>[k,String(v)]),
+  trails:model.clusters.map(c=>({id:c.id,title:c.title,kind:c.kind,nodes:c.nodes,score:c.score,total:c.total,edges:c.edges.map(reportTransfer)})),
+  flagged:model.flagged.map(reportTransfer),
+  unlinked_complaints:unlinkedComplaints.map(c=>({id:c.id,account:c.account||'',category:c.category||''}))
+ };
+}
+function exportReportText(){
+ const transferLine=t=>{
+  const r=reportTransfer(t);
+  return [r.id,r.timestamp,r.from+' \u2192 '+r.to,r.channel,cash(r.amount),'Rule risk '+r.score+'/100',r.signals.join(', '),evidenceNote(t),...(t.complaints||[]).map(c=>c.id+' '+c.category)].filter(Boolean).join(' | ');
+ };
+ const lines=[
+  'traceX INVESTIGATION REPORT',
+  (uploadedName||'Synthetic digital payments')+' \u00b7 '+rangeText()+' ending '+date(uploadedEnd)+' IST',
+  'Gross volume sums recorded transfers across hops. Uploaded trails show possible onward movement within 60 minutes at a shared account.',
+  'Transactions reviewed: '+model.findings.length,
+  'Rule-flagged transactions: '+model.flagged.length,
+  'Dataset-flagged transactions: '+(model.findings.some(t=>typeof t.datasetSuspicious==='boolean')?model.findings.filter(t=>t.datasetSuspicious===true).length:'Unavailable'),
+  'Linked complaints in period: '+model.findings.reduce((n,t)=>n+(t.complaints?.length||0),0),
+  'Complaints without a matching transfer in the file: '+unlinkedComplaints.length,
+  '', 'DETECTION PERFORMANCE', ...metrics().map(([k,v])=>k+' \u2014 '+v),
+  '', 'TRAILS WITH REVIEW EVIDENCE',
+  ...model.clusters.flatMap(c=>[
+   c.id+' \u00b7 '+c.title+' \u00b7 '+c.edges.length+' transfers \u00b7 Gross volume '+cash(c.total),
+   'Accounts \u2014 '+c.nodes.join(', '),...c.edges.map(transferLine),''
+  ]),
+  'RULE-FLAGGED TRANSACTIONS',...model.flagged.map(transferLine),
+  '', 'COMPLAINTS WITHOUT A MATCHING TRANSFER IN THE FILE',
+  ...unlinkedComplaints.map(c=>[c.id,c.account,c.category].filter(Boolean).join(' | '))
+ ];
+ const text=lines.join('\n');
+ const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='tracex-investigation-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function exportReport(){
+ try{
+  const res=await fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(reportSnapshot())});
+  if(!res.ok)throw new Error('Report generation failed ('+res.status+')');
+  const blob=await res.blob();
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='traceX-investigation-report.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch(err){
+  exportReportText();
+ }
+}
+function switchTab(name){
+ if(tab!==name)resetGraph();
+ tab=name;page=0;reportPage=0;query='';risk='all';chronologyLimit=chronologyBatchSize;render();window.scrollTo(0,0);
+}
+document.addEventListener('pointerdown',e=>{
+ const svg=e.target.closest('[data-pan]');
+ if(!svg||!e.isPrimary||e.button!==0)return;
+ drag={svg,id:e.pointerId,x:e.clientX,y:e.clientY,panX,panY,inverse:svg.getScreenCTM().inverse(),moved:false};
+});
+document.addEventListener('pointermove',e=>{
+ if(drag?.id!==e.pointerId)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.moved){
+  if(Math.hypot(dx,dy)<5)return;
+  drag.moved=true;
+  drag.svg.setPointerCapture(e.pointerId);
+  drag.svg.classList.add('dragging');
+ }
+ const {a,b,c,d}=drag.inverse;
+ panX=drag.panX+a*dx+c*dy;
+ panY=drag.panY+b*dx+d*dy;
+ drag.svg.querySelector('[data-graph-content]').setAttribute('transform',graphTransform());
+});
+function finishDrag(e){
+ if(drag?.id!==e.pointerId)return;
+ drag.svg.classList.remove('dragging');
+ drag=null;
+}
+document.addEventListener('pointerup',finishDrag);
+document.addEventListener('pointercancel',finishDrag);
+document.addEventListener('lostpointercapture',finishDrag);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-account]');
+ if(!b)return;
+ const d=b.dataset;
+ if(d.tab)switchTab(d.tab);
+ if(d.case){selected=d.case;trailAccount='';resetGraph();switchTab('trail')}
+ if(d.resetGraph!==undefined){resetGraph();render();document.querySelector('[data-reset-graph]')?.focus()}
+ if(d.zoom){zoom=Math.min(1.8,Math.max(.7,zoom+(d.zoom==='+'?.2:-.2)));render();document.querySelector('[data-zoom="'+d.zoom+'"]')?.focus()}
+ if(d.page){page+=Number(d.page);document.querySelector('#rows').innerHTML=table(filtered());document.querySelector('[data-page="'+d.page+'"]:enabled')?.focus()}
+ if(d.showMore!==undefined){
+  const previousLimit=chronologyLimit;
+  chronologyLimit+=chronologyBatchSize;
+  const container=document.querySelector('#chronology');
+  container.innerHTML=chronology(selectedCluster());
+  container.querySelectorAll('[data-tx]')[previousLimit]?.focus();
+ }
+ if(d.demo!==undefined)setDataset(data,'');
+ if(d.reportPage){reportPage+=Number(d.reportPage);render();document.querySelector('[data-report-page="'+d.reportPage+'"]:enabled')?.focus()}
+ if(d.export!==undefined)exportReport();
+ if(d.tx){
+  const t=model.findings.find(t=>t.id===d.tx);
+  openDetails(t.id,date(t.time)+' IST · '+t.channel,'<p><strong>'+escapeHtml(t.from)+' → '+escapeHtml(t.to)+'</strong> · '+cash(t.amount)+'</p>'+(t.fromName||t.toName?'<p>'+escapeHtml(t.fromName||t.from)+' → '+escapeHtml(t.toName||t.to)+'</p>':'')+'<p>Risk score <strong>'+t.score+'/100</strong> '+badge(t.score)+'</p>'+(t.signals.length?'<ul>'+t.signals.map(s=>'<li>'+s+'</li>').join('')+'</ul>':'<p>No rules triggered.</p>')+(typeof t.datasetSuspicious==='boolean'?'<p>Dataset label <strong>'+(t.datasetSuspicious?'Suspicious':'Not flagged')+'</strong>'+(t.datasetStage?' · '+escapeHtml(t.datasetStage):'')+(t.datasetThreshold?' · Dataset marked below threshold':'')+'</p>':'')+(t.type?'<p>Transfer type '+escapeHtml(t.type)+'</p>':'')+(t.complaints?.length?'<h3>Linked complaints</h3><ul>'+t.complaints.map(c=>'<li>'+escapeHtml(c.id)+' · '+escapeHtml(c.category)+'</li>').join('')+'</ul>':''));
+ }
+ if(d.account){
+  const tx=recent().filter(t=>t.from===d.account||t.to===d.account);
+  openDetails(d.account,tx.length+' transfers in the selected period','<p>Account risk <strong>'+model.accountRisk.get(d.account)+'/100</strong> '+badge(model.accountRisk.get(d.account))+'</p><ul>'+tx.slice(0,8).map(t=>'<li><button class="rowlink" data-tx="'+escapeHtml(t.id)+'">'+escapeHtml(t.id)+'</button> · '+(t.from===d.account?'Sent':'Received')+' '+cash(t.amount)+' · '+date(t.time)+'</li>').join('')+'</ul>');
+ }
+ if(b.id==='closeModal')document.querySelector('#modal').close();
+});
+document.addEventListener('keydown',e=>{if(e.target.matches('[data-account]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('change',e=>{
+ if(e.target.id==='range'){range=Number(e.target.value);page=0;reportPage=0;trailAccount='';resetGraph();chronologyLimit=chronologyBatchSize;run();render()}
+ if(e.target.id==='cluster'){selected=e.target.value;trailAccount='';reportPage=0;resetGraph();chronologyLimit=chronologyBatchSize;render();document.querySelector('#cluster')?.focus()}
+ if(e.target.id==='trail-account'){trailAccount=e.target.value;resetGraph();render();document.querySelector('#trail-account')?.focus()}
+ if(e.target.id==='risk'){risk=e.target.value;page=0;document.querySelector('#rows').innerHTML=table(filtered())}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='trail-search'){
+  trailQuery=e.target.value;
+  const terms=trailQuery.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const match=terms.length?model.clusters.find(n=>{
+   const lookup=[n.id,...n.nodes,...n.edges.map(t=>t.id),n.title,n.kind].join(' ').toLowerCase();
+   return terms.every(term=>lookup.includes(term));
+  }):undefined;
+  if(match&&match.id!==selected){
+   selected=match.id;trailAccount='';reportPage=0;resetGraph();chronologyLimit=chronologyBatchSize;render();
+   const box=document.querySelector('#trail-search');
+   if(box){box.focus();try{box.setSelectionRange(box.value.length,box.value.length)}catch{}}
+  }else{
+   const select=document.querySelector('#cluster');
+   if(select)select.innerHTML=networkOptions(selectedCluster());
+  }
+ }
+ if(e.target.id==='search'){query=e.target.value.trim().toLowerCase();page=0;document.querySelector('#rows').innerHTML=table(filtered())}});
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='dataset-form')return;
+ e.preventDefault();
+ const file=e.target.querySelector('#dataset-file').files[0];
+ const status=document.querySelector('#dataset-status');
+ const submit=e.target.querySelector('[type="submit"]');
+ if(!file||submit.disabled)return;
+ submit.disabled=true;
+ status.classList.remove('upload-error');
+ status.textContent='Reading transactions…';
+ try{
+  const format=file.name.split('.').at(-1).toLowerCase();
+  if(!['csv','json'].includes(format)||file.size>5*1024*1024)throw new Error('Choose a CSV or JSON file no larger than 5 MB.');
+  const text=await file.text();
+  if(!e.target.isConnected)return;
+  const parsed=format==='json'?parseJson(text):{rows:parseCsv(text)};
+  setDataset(parsed.rows,file.name,parsed.accountComplaints);
+ }catch(error){
+  status.classList.add('upload-error');
+  status.textContent=error.message;
+ }finally{
+  submit.disabled=false;
+ }
+});
+run();render();
+</script><script>
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='kyc-form')return;
+ e.preventDefault();
+ const form=e.target,status=form.querySelector('#kyc-status'),out=document.querySelector('#kyc-result'),submit=form.querySelector('[type="submit"]');
+ if(submit.disabled)return;
+ submit.disabled=true;status.classList.remove('upload-error');status.textContent='Running KYC verification?';out.innerHTML='';
+ try{
+  const res=await fetch('/api/kyc/verify',{method:'POST',body:new FormData(form)});
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.detail||('Verification failed ('+res.status+')'));
+  const rows=[['Trust score',data.trust_score+'/100'],['Decision',data.decision],['Reasons',(data.reason_codes||[]).join(', ')||'?'],['Latency',data.latency_ms+' ms'],['Identity',(data.biometric?.identity_score??'?')],['Liveness',(data.biometric?.liveness_score??'?')],['Deepfake risk',(data.biometric?.deepfake_risk??'?')],['MNRL',(data.biometric?.mnrl?.status??'?')],['Geo',(data.biometric?.geo?.status??'?')+(data.biometric?.geo?.distance_km!=null?' ? '+data.biometric.geo.distance_km+' km':'')],['Document',data.ocr?.document_type??'?'],['OCR score',data.ocr?.ocr_score??'?']];
+  out.innerHTML='<h3>KYC result</h3><ul>'+rows.map(r=>'<li>'+escapeHtml(r[0])+': <strong>'+escapeHtml(String(r[1]))+'</strong></li>').join('')+'</ul><details><summary>Full JSON</summary><pre>'+escapeHtml(JSON.stringify(data,null,2))+'</pre></details>';
+  status.textContent='Verification complete.';
+ }catch(err){status.classList.add('upload-error');status.textContent=err.message;}
+ finally{submit.disabled=false;}
+});
+</script>
+</body></html>
