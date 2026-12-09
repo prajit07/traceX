@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kyc-trust-engine"
+version = "0.1.0"
+description = "Edge-lite 1:1 ID-to-selfie KYC verification and banking Trust Score evaluation"
+requires-python = ">=3.11"
+dependencies = [
+    "uniface[cpu]",
+    "onnxruntime",
+    "rapidocr-onnxruntime",
+    "pypdfium2",
+    "opencv-python-headless",
+    "numpy",
+]
+
+[project.scripts]
+kyc-trust-engine = "kyc_trust_engine.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["kyc_trust_engine*"]
