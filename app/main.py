@@ -111,6 +111,11 @@ def tracex():
     return FileResponse(ROOT / "web" / "tracex.html")
 
 
+@app.get("/logo.png")
+def logo():
+    return FileResponse(ROOT / "web" / "logo.png", media_type="image/png")
+
+
 @app.get("/api/health")
 def health():
     return {"status": "ready", "service": "traceX"}
@@ -151,6 +156,7 @@ async def kyc_verify(
     selfie: UploadFile = File(...),
     document: UploadFile = File(...),
     mobile_number: str | None = Form(default=None),
+    document_type: str | None = Form(default=None),
     expected_lat: float | None = Form(default=None),
     expected_lon: float | None = Form(default=None),
     geo_radius_km: float | None = Form(default=None),
@@ -189,6 +195,6 @@ async def kyc_verify(
     doc_img = decode_image(document_bytes, active_verifier.config.pdf_render_scale)
     if doc_img is None:
         doc_img = np.empty((0, 0, 3), dtype=np.uint8)
-    ocr = ocr_engine.extract(doc_img)
+    ocr = ocr_engine.extract(doc_img, expected_document_type=document_type)
     evaluation = _trust_engine.evaluate(biometric, ocr)
     return evaluation.to_dict()

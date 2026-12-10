@@ -136,6 +136,9 @@ def _is_plausible_name(line: str) -> bool:
     if not meaningful:
         return False
     upper = cleaned.upper()
+    compact_upper = re.sub(r"[^A-Z]", "", upper)
+    if "GOVERNMENTOFINDIA" in compact_upper:
+        return False
     for token in tokens:
         if token in _STOP_TOKENS and token not in (meaningful[0],):
             if token in ("GOVERNMENT", "PERMANENT", "IDENTITY", "AUTHORITY", "INCOME", "SIGNATURE"):
@@ -155,6 +158,7 @@ def _extract_name(lines: list[str], document_type: str) -> str | None:
         if not stripped:
             continue
         upper = stripped.upper()
+        compact = re.sub(r"[^A-Z]", "", upper)
         if any(
             key in upper
             for key in (
@@ -166,6 +170,14 @@ def _extract_name(lines: list[str], document_type: str) -> str | None:
                 "YEAR OF BIRTH",
                 "FATHER",
                 "SIGNATURE",
+            )
+        ) or any(
+            key in compact
+            for key in (
+                "GOVERNMENTOFINDIA",
+                "INCOMETAX",
+                "PERMANENTACCOUNT",
+                "UNIQUEIDENTIFICATION",
             )
         ):
             continue
@@ -215,6 +227,8 @@ class OCRResult:
     mean_ocr_confidence: float = 0.0
     texts: tuple[str, ...] = field(default_factory=tuple)
     latency_ms: float = 0.0
+    expected_document_type: str | None = None
+    document_type_match: bool = True
 
     @property
     def fields(self) -> dict[str, object]:
@@ -239,6 +253,8 @@ class OCRResult:
             "mean_ocr_confidence": float(self.mean_ocr_confidence),
             "texts": list(self.texts),
             "latency_ms": float(self.latency_ms),
+            "expected_document_type": self.expected_document_type,
+            "document_type_match": bool(self.document_type_match),
             "fields": self.fields,
         }
 
@@ -259,9 +275,14 @@ class DocumentOCR:
             self._engine = RapidOCR()
         return self._engine
 
-    def extract(self, doc_img: np.ndarray) -> OCRResult:
+    def extract(
+        self, doc_img: np.ndarray, expected_document_type: str | None = None
+    ) -> OCRResult:
         start = time.perf_counter()
         cfg = self._config
+        expected = (expected_document_type or "").strip().upper() or None
+        if expected not in (None, "PAN", "AADHAAR"):
+            expected = None
         if doc_img is None or not isinstance(doc_img, np.ndarray) or doc_img.size == 0:
             return OCRResult(latency_ms=round((time.perf_counter() - start) * 1000.0, 2))
         try:
@@ -286,17 +307,21 @@ class DocumentOCR:
         joined = "\n".join(texts)
         upper = joined.upper()
         document_type = self._classify(upper, joined)
-        if document_type == "UNKNOWN":
+        if document_type == "UNKNOWN" and expected is None:
             return OCRResult(
                 document_type="UNKNOWN",
                 mean_ocr_confidence=0.0,
                 texts=tuple(texts),
                 latency_ms=round((time.perf_counter() - start) * 1000.0, 2),
+                expected_document_type=expected,
+                document_type_match=expected is None,
             )
+        effective_type = expected or document_type
+        document_type_match = expected is None or document_type == expected
         pan_number: str | None = None
         aadhaar_number: str | None = None
         is_valid_id = False
-        if document_type == "PAN":
+        if effective_type == "PAN":
             pan_number = _clean_pan_candidate(joined)
             is_valid_id = bool(pan_number and pan_number[3] == "P")
         else:
@@ -305,9 +330,9 @@ class DocumentOCR:
                 digits = re.sub(r"\D", "", match.group(0))
                 aadhaar_number = digits
                 is_valid_id = verhoeff_validate(digits)
-        name = _extract_name(texts, document_type)
-        dob = _extract_dob(texts, document_type)
-        gender = _extract_gender(texts) if document_type == "AADHAAR" else None
+        name = _extract_name(texts, effective_type)
+        dob = _extract_dob(texts, effective_type)
+        gender = _extract_gender(texts) if effective_type == "AADHAAR" else None
         score = cfg.id_validity_points if is_valid_id else 0.0
         if name:
             score += cfg.name_points
@@ -327,6 +352,8 @@ class DocumentOCR:
             mean_ocr_confidence=mean_confidence,
             texts=tuple(texts),
             latency_ms=round((time.perf_counter() - start) * 1000.0, 2),
+            expected_document_type=expected,
+            document_type_match=document_type_match,
         )
 
     def _classify(self, upper: str, joined: str) -> str:

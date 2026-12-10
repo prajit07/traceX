@@ -99,6 +99,9 @@ class TrustScoreEngine:
         if str(getattr(biometric, "geo_status", "NOT_CHECKED")) == "OUT_OF_AREA":
             reasons.append("GEO_LOCATION_MISMATCH")
             geo_failed = True
+        if getattr(ocr, "document_type_match", True) is False:
+            reasons.append("DOC_TYPE_MISMATCH")
+            hard_failed = True
         if biometric.status != "OK":
             reasons.append(str(biometric.status))
             hard_failed = True
